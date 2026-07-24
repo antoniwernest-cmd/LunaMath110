@@ -1,0 +1,892 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<script id="pre2-fresh-start-reset">
+(function(){var p=new URLSearchParams(location.search);if(p.get("fresh")==="1"){try{localStorage.removeItem("p26-catblocks-v1");}catch(e){}}})();
+</script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CatBlocks</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+      background: #f4fbff;
+      color: #050505;
+    }
+    button, input, select, textarea { font: inherit; }
+    .start {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(180deg, #e9f8ff, #fff7c9);
+    }
+    .start-card {
+      width: min(520px, 100%);
+      border: 4px solid #222;
+      background: #fff;
+      padding: 22px;
+      box-shadow: 8px 8px 0 #a5d2f3;
+    }
+    .start-card h1 { margin: 0 0 10px; font-size: clamp(30px, 7vw, 52px); }
+    .start-card label { display: grid; gap: 6px; margin: 14px 0; font-weight: 700; }
+    .start-card input, .start-card select {
+      border: 3px solid #222;
+      padding: 12px;
+      min-height: 52px;
+      font-weight: 700;
+      background: #fff;
+    }
+    .start-card button, .topbar button, .admin button {
+      border: 3px solid #222;
+      background: #e5f4ff;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .start-card button { width: 100%; background: #c6f7c6; margin-top: 8px; }
+    .app { display: none; min-height: 100vh; }
+    .app.ready { display: block; }
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 8px;
+      border-bottom: 4px solid #222;
+      background: #fff;
+    }
+    .prompt {
+      width: 100%;
+      border: 3px solid #222;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 900;
+      line-height: 1.25;
+      box-shadow: 3px 3px 0 #b7e3ff;
+    }
+    .page-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-controls select {
+      border: 3px solid #222;
+      background: #fff;
+      padding: 8px;
+      min-height: 44px;
+      min-width: 120px;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      min-width: 86px;
+      display: inline-block;
+      text-align: center;
+      border: 2px solid #222;
+      padding: 7px 10px;
+      background: #fff7c9;
+      font-weight: 900;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 10px;
+      padding: 10px;
+      align-items: start;
+    }
+    .admin, .work-card {
+      border: 4px solid #222;
+      background: #fff;
+      box-shadow: 5px 5px 0 #a5d2f3;
+    }
+    .admin {
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+    }
+    .admin h2 { margin: 0; font-size: 22px; }
+    .status-grid { display: grid; gap: 6px; font-size: 14px; }
+    .status-grid div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #c8d8e8; padding-bottom: 4px; }
+    .admin label { display: grid; gap: 4px; font-weight: 800; }
+    .admin select, .admin input, .admin textarea {
+      width: 100%;
+      border: 3px solid #222;
+      padding: 9px;
+      min-height: 42px;
+      background: #fff;
+    }
+    .admin textarea { min-height: 70px; resize: vertical; }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #8aa7c4;
+      background: #f8fcff;
+      padding: 8px;
+      font-weight: 800;
+    }
+    .main { display: grid; gap: 10px; }
+    .work-card { padding: 12px; }
+    .work-head {
+      border: 3px solid #222;
+      background: #fff7c9;
+      padding: 10px;
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(210px, 300px) minmax(180px, 260px) minmax(170px, 220px);
+      gap: 12px;
+      align-items: start;
+    }
+    .hundreds-zone, .tens-zone, .ones-zone {
+      border: 3px dashed #234c70;
+      background: #f8fcff;
+      min-height: 220px;
+      padding: 12px;
+    }
+    .hundreds-zone h2, .tens-zone h2, .ones-zone h2 { margin: 0 0 10px; text-align: center; font-size: 19px; }
+    .hundreds-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: start;
+      padding: 8px 0 0 8px;
+    }
+    .hundred {
+      width: 84px;
+      height: 84px;
+      border: 2px solid #111;
+      background-color: #fff;
+      background-image:
+        linear-gradient(to right, #777 1px, transparent 1px),
+        linear-gradient(to bottom, #777 1px, transparent 1px);
+      background-size: 8.4px 8.4px;
+      cursor: pointer;
+      box-shadow: 1px 1px 0 #777;
+      margin: 0 0 8px -8px;
+    }
+    .hundred.colored { background-color: #cdb4ff; }
+    .tens-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      justify-content: center;
+      align-items: end;
+      padding-top: 8px;
+    }
+    .ten {
+      width: 18px;
+      height: 84px;
+      border: 2px solid #111;
+      background: #fff;
+      display: grid;
+      grid-template-rows: repeat(10, 1fr);
+      cursor: pointer;
+      box-shadow: 1px 1px 0 #777;
+    }
+    .ten:nth-child(n+2) { margin-left: -2px; }
+    .ten span { border-bottom: 1px solid #777; }
+    .ten span:last-child { border-bottom: 0; }
+    .ten.colored { background: #ffcf5b; }
+    .hundred:focus, .ten:focus, .one:focus { outline: 4px solid #1d8fe8; outline-offset: 2px; }
+    .ones-bank {
+      display: grid;
+      grid-template-columns: repeat(3, 36px);
+      justify-content: center;
+      gap: 10px;
+      padding-top: 12px;
+    }
+    .one {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #111;
+      background: #fff;
+      cursor: pointer;
+      transform: skewY(-12deg);
+      box-shadow: 3px -3px 0 #f4f4f4, 5px -5px 0 #111;
+    }
+    .one.colored {
+      background: #4fc3f7;
+      box-shadow: 3px -3px 0 #b7eaff, 5px -5px 0 #111;
+    }
+    .readout {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .readout div {
+      border: 3px solid #222;
+      background: #fff;
+      padding: 8px;
+      text-align: center;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .feedback {
+      min-height: 38px;
+      margin-top: 10px;
+      border: 3px solid #222;
+      background: #fff;
+      padding: 8px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .admin { position: static; }
+    }
+    @media (max-width: 700px) {
+      .workspace { grid-template-columns: 1fr; }
+      .readout { grid-template-columns: 1fr; }
+      .topbar { padding: 6px; }
+      .prompt { font-size: 18px; }
+      .page-controls button, .page-controls select { flex: 1 1 130px; }
+      .hundred { width: 76px; height: 76px; background-size: 7.6px 7.6px; }
+      .ten { width: 16px; height: 76px; }
+      .ones-bank { grid-template-columns: repeat(3, 34px); }
+      .one { width: 22px; height: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <section id="startScreen" class="start">
+    <form id="startForm" class="start-card">
+      <h1>CatBlocks</h1>
+      <p>Enter student information to begin.</p>
+      <label>Student Code <input id="studentCode" autocomplete="off" required></label>
+      <label>Grade Level
+        <select id="gradeLevel" required>
+          <option value="">Choose</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+        </select>
+      </label>
+      <button type="submit">Start</button>
+    </form>
+  </section>
+
+  <main id="app" class="app">
+    <header class="topbar">
+      <div class="prompt" id="promptText">Colour in the base ten blocks to show the number.</div>
+      <div class="page-controls">
+        <strong id="pageLabel">Page 1 of 1</strong>
+        <select id="pageSelect" aria-label="Go to page"></select>
+        <span class="timer">Total <span id="totalTimer">00:00</span></span>
+        <span class="timer">Page <span id="pageTimer">00:00</span></span>
+        <button type="button" id="backBtn">Back</button>
+        <button type="button" id="nextBtn">Next</button>
+        <button type="button" id="checkPage">Check Page</button>
+        <button type="submit" id="submitWork" form="netlifySubmissionForm">Submit</button>
+        <button type="button" id="resetBtn">Reset</button>
+        <button type="button" id="pdpReport">PDP Report</button>
+        <button type="button" id="pdfSnaps">PDF Snaps</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="admin">
+        <h2>Admin</h2>
+        <div class="status-grid">
+          <div><span>Student</span><strong id="studentStatus">--</strong></div>
+          <div><span>Grade</span><strong id="gradeStatus">--</strong></div>
+          <div><span>Project</span><strong>CatBlocks</strong></div>
+          <div><span>Barcode</span><strong>P26-CATBLOCKS</strong></div>
+          <div><span>Attempts</span><strong id="attemptStatus">0</strong></div>
+        </div>
+        <label>Teacher Support
+          <select id="teacherSupport">
+            <option>Independent</option>
+            <option>Small Prompt</option>
+            <option>Moderate Help</option>
+            <option>Full Support</option>
+          </select>
+        </label>
+        <label>Assessment Type
+          <select id="assessmentType">
+            <option>Formative</option>
+            <option>Summative</option>
+          </select>
+        </label>
+        <button type="button" id="logHelp">Log Help</button>
+        <strong>Quick Comments</strong>
+        <div class="checks">
+          <label class="check"><input type="checkbox" data-quick="Careful"> Careful</label>
+          <label class="check"><input type="checkbox" data-quick="Prompt"> Prompt</label>
+          <label class="check"><input type="checkbox" data-quick="Explain"> Explain</label>
+          <label class="check"><input type="checkbox" data-quick="Retry"> Retry</label>
+        </div>
+        <strong>Strategy Data</strong>
+        <div class="checks">
+          <label class="check"><input type="checkbox" data-strategy="Tens first"> Tens first</label>
+          <label class="check"><input type="checkbox" data-strategy="Ones first"> Ones first</label>
+          <label class="check"><input type="checkbox" data-strategy="Counted by tens"> Counted by tens</label>
+          <label class="check"><input type="checkbox" data-strategy="Corrected"> Corrected</label>
+        </div>
+        <label>Teacher Comments <input id="teacherComments" type="password" placeholder="Hidden teacher note"></label>
+        <label>Student Reflection <textarea id="studentReflection" placeholder="Student reflection"></textarea></label>
+      </aside>
+
+      <section class="main">
+        <div class="work-card">
+            <div class="work-head" id="targetText">Colour in the base ten blocks to show 43.</div>
+            <div class="workspace">
+              <section class="hundreds-zone">
+                <h2>Hundreds</h2>
+                <div id="hundredsBank" class="hundreds-bank"></div>
+              </section>
+              <section class="tens-zone">
+                <h2>Ten Rods</h2>
+                <div id="tensBank" class="tens-bank"></div>
+              </section>
+              <section class="ones-zone">
+                <h2>Ones</h2>
+                <div id="onesBank" class="ones-bank"></div>
+              </section>
+            </div>
+            <div class="readout">
+              <div>Hundreds: <span id="hundredsCount">0</span></div>
+              <div>Tens: <span id="tensCount">0</span></div>
+              <div>Ones: <span id="onesCount">0</span></div>
+              <div>Total: <span id="modelTotal">0</span></div>
+            </div>
+            <div id="feedback" class="feedback">Click blocks to colour them.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <form id="netlifySubmissionForm" name="p26-catblocks-submission" method="POST" data-netlify="true" netlify action="index.html?finished=catblockspre2.html" class="hidden">
+    <input type="hidden" name="form-name" value="p26-catblocks-submission">
+    <input type="hidden" id="netlifyStudentId" name="student_id">
+    <input type="hidden" id="netlifyGrade" name="grade">
+    <input type="hidden" id="netlifyProject" name="project" value="CatBlocks">
+    <input type="hidden" id="netlifySummary" name="summary_json">
+    <input type="hidden" id="netlifyPages" name="pages_json">
+    <input type="hidden" id="netlifyInteractions" name="interactions_json">
+  </form>
+
+  <script>
+    const PROJECT_ID = "CatBlocks";
+    const STORAGE_KEY = "p26-catblocks-v1";
+    const TEACHER_CODE = "259";
+    const targets = [8];
+    const startedAt = Date.now();
+    let pageIndex = 0;
+    let totalTimerId = null;
+    let state = loadState() || freshState();
+
+    const el = {
+      startScreen: document.getElementById("startScreen"),
+      startForm: document.getElementById("startForm"),
+      studentCode: document.getElementById("studentCode"),
+      gradeLevel: document.getElementById("gradeLevel"),
+      app: document.getElementById("app"),
+      promptText: document.getElementById("promptText"),
+      pageLabel: document.getElementById("pageLabel"),
+      pageSelect: document.getElementById("pageSelect"),
+      totalTimer: document.getElementById("totalTimer"),
+      pageTimer: document.getElementById("pageTimer"),
+      backBtn: document.getElementById("backBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      checkPage: document.getElementById("checkPage"),
+      resetBtn: document.getElementById("resetBtn"),
+      pdpReport: document.getElementById("pdpReport"),
+      pdfSnaps: document.getElementById("pdfSnaps"),
+      studentStatus: document.getElementById("studentStatus"),
+      gradeStatus: document.getElementById("gradeStatus"),
+      attemptStatus: document.getElementById("attemptStatus"),
+      teacherSupport: document.getElementById("teacherSupport"),
+      assessmentType: document.getElementById("assessmentType"),
+      logHelp: document.getElementById("logHelp"),
+      teacherComments: document.getElementById("teacherComments"),
+      studentReflection: document.getElementById("studentReflection"),
+      targetText: document.getElementById("targetText"),
+      hundredsBank: document.getElementById("hundredsBank"),
+      tensBank: document.getElementById("tensBank"),
+      onesBank: document.getElementById("onesBank"),
+      hundredsCount: document.getElementById("hundredsCount"),
+      tensCount: document.getElementById("tensCount"),
+      onesCount: document.getElementById("onesCount"),
+      modelTotal: document.getElementById("modelTotal"),
+      feedback: document.getElementById("feedback"),
+      netlifyForm: document.getElementById("netlifySubmissionForm"),
+      netlifyStudentId: document.getElementById("netlifyStudentId"),
+      netlifyGrade: document.getElementById("netlifyGrade"),
+      netlifySummary: document.getElementById("netlifySummary"),
+      netlifyPages: document.getElementById("netlifyPages"),
+      netlifyInteractions: document.getElementById("netlifyInteractions")
+    };
+
+    function freshState() {
+      return {
+        studentId: "",
+        grade: "",
+        totalSeconds: 0,
+        finishedAt: "",
+        interactions: [],
+        pages: targets.map((target, index) => ({
+          page: index + 1,
+          target,
+          coloredHundreds: [],
+          coloredTens: [],
+          coloredOnes: [],
+          attempts: 0,
+          firstAttemptTime: null,
+          timeToCorrect: null,
+          timeAfterCorrect: 0,
+          timeBetweenAttempts: [],
+          lastAttemptAt: null,
+          pageSeconds: 0,
+          pageStartedAt: Date.now(),
+          teacherSupport: "Independent",
+          helpCount: 0,
+          helpHistory: [],
+          assessmentType: "Formative",
+          teacherComments: "",
+          quickComments: [],
+          strategyData: [],
+          reflection: "",
+          answerRecord: "",
+          correctAnswer: target,
+          isCorrect: false,
+          pageScore: null
+        }))
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function store() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function currentPage() {
+      const page = state.pages[pageIndex];
+      if (!page.coloredHundreds) page.coloredHundreds = [];
+      if (!page.coloredTens) page.coloredTens = [];
+      if (!page.coloredOnes) page.coloredOnes = [];
+      return page;
+    }
+
+    function pad(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${pad(m)}:${pad(s)}`;
+    }
+
+    function updateTimers() {
+      state.totalSeconds = Math.floor((Date.now() - startedAt) / 1000);
+      const page = currentPage();
+      const livePageSeconds = page.pageSeconds + Math.floor((Date.now() - page.pageStartedAt) / 1000);
+      el.totalTimer.textContent = formatTime(state.totalSeconds);
+      el.pageTimer.textContent = formatTime(livePageSeconds);
+    }
+
+    function saveCurrentPageTime() {
+      const page = currentPage();
+      const now = Date.now();
+      page.pageSeconds += Math.floor((now - page.pageStartedAt) / 1000);
+      if (page.isCorrect) page.timeAfterCorrect += Math.floor((now - (page.correctMarkedAt || now)) / 1000);
+      page.pageStartedAt = now;
+    }
+
+    function recordInteraction(type, details = {}) {
+      state.interactions.push({
+        type,
+        project: PROJECT_ID,
+        page: pageIndex + 1,
+        at: new Date().toISOString(),
+        totalSeconds: state.totalSeconds,
+        pageSeconds: Math.floor((Date.now() - currentPage().pageStartedAt) / 1000) + currentPage().pageSeconds,
+        details
+      });
+    }
+
+    function countModel(page) {
+      return page.coloredHundreds.length * 100 + page.coloredTens.length * 10 + page.coloredOnes.length;
+    }
+
+    function renderPageOptions() {
+      el.pageSelect.innerHTML = "";
+      state.pages.forEach((page, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `Page ${index + 1}`;
+        el.pageSelect.appendChild(option);
+      });
+    }
+
+    function setAdminValues(page) {
+      el.teacherSupport.value = page.teacherSupport;
+      el.assessmentType.value = page.assessmentType;
+      el.teacherComments.value = page.teacherComments;
+      el.studentReflection.value = page.reflection;
+      document.querySelectorAll("[data-quick]").forEach(box => box.checked = page.quickComments.includes(box.dataset.quick));
+      document.querySelectorAll("[data-strategy]").forEach(box => box.checked = page.strategyData.includes(box.dataset.strategy));
+    }
+
+    function renderBlocks() {
+      const page = currentPage();
+      el.hundredsBank.innerHTML = "";
+      el.tensBank.innerHTML = "";
+      el.onesBank.innerHTML = "";
+      for (let i = 0; i < 7; i++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `hundred ${page.coloredHundreds.includes(i) ? "colored" : ""}`;
+        button.setAttribute("aria-label", `Hundred flat ${i + 1}`);
+        button.addEventListener("click", () => toggleHundred(i));
+        el.hundredsBank.appendChild(button);
+      }
+      for (let i = 0; i < 7; i++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `ten ${page.coloredTens.includes(i) ? "colored" : ""}`;
+        button.setAttribute("aria-label", `Ten rod ${i + 1}`);
+        for (let j = 0; j < 10; j++) button.appendChild(document.createElement("span"));
+        button.addEventListener("click", () => toggleTen(i));
+        el.tensBank.appendChild(button);
+      }
+      for (let i = 0; i < 9; i++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `one ${page.coloredOnes.includes(i) ? "colored" : ""}`;
+        button.setAttribute("aria-label", `One block ${i + 1}`);
+        button.addEventListener("click", () => toggleOne(i));
+        el.onesBank.appendChild(button);
+      }
+    }
+
+    function render() {
+      const page = currentPage();
+      el.promptText.textContent = `Colour in the base ten blocks to show the number ${page.target}.`;
+      el.pageLabel.textContent = `Page ${pageIndex + 1} of ${state.pages.length}`;
+      el.pageSelect.value = String(pageIndex);
+      el.studentStatus.textContent = state.studentId || "--";
+      el.gradeStatus.textContent = state.grade || "--";
+      el.attemptStatus.textContent = String(page.attempts);
+      el.targetText.textContent = `Colour in the base ten blocks to show ${page.target}.`;
+      setAdminValues(page);
+      renderBlocks();
+      el.hundredsCount.textContent = String(page.coloredHundreds.length);
+      el.tensCount.textContent = String(page.coloredTens.length);
+      el.onesCount.textContent = String(page.coloredOnes.length);
+      el.modelTotal.textContent = String(countModel(page));
+      el.feedback.textContent = page.isCorrect ? "This page is complete." : "Click blocks to colour them.";
+      updateTimers();
+    }
+
+    function makeAnswerRecord(page) {
+      return `${page.coloredHundreds.length} hundreds, ${page.coloredTens.length} tens and ${page.coloredOnes.length} ones = ${countModel(page)}`;
+    }
+
+    function toggleHundred(index) {
+      const page = currentPage();
+      const spot = page.coloredHundreds.indexOf(index);
+      if (spot >= 0) page.coloredHundreds.splice(spot, 1);
+      else page.coloredHundreds.push(index);
+      page.coloredHundreds.sort((a, b) => a - b);
+      page.answerRecord = makeAnswerRecord(page);
+      recordInteraction("block-click", { kind: "hundred", index, colored: spot < 0, answer: page.answerRecord });
+      page.isCorrect = false;
+      render();
+      store();
+    }
+
+    function toggleTen(index) {
+      const page = currentPage();
+      const spot = page.coloredTens.indexOf(index);
+      if (spot >= 0) page.coloredTens.splice(spot, 1);
+      else page.coloredTens.push(index);
+      page.coloredTens.sort((a, b) => a - b);
+      page.answerRecord = makeAnswerRecord(page);
+      recordInteraction("block-click", { kind: "ten", index, colored: spot < 0, answer: page.answerRecord });
+      page.isCorrect = false;
+      render();
+      store();
+    }
+
+    function toggleOne(index) {
+      const page = currentPage();
+      const spot = page.coloredOnes.indexOf(index);
+      if (spot >= 0) page.coloredOnes.splice(spot, 1);
+      else page.coloredOnes.push(index);
+      page.coloredOnes.sort((a, b) => a - b);
+      page.answerRecord = makeAnswerRecord(page);
+      recordInteraction("block-click", { kind: "one", index, colored: spot < 0, answer: page.answerRecord });
+      page.isCorrect = false;
+      render();
+      store();
+    }
+
+    function checkPage() {
+      const page = currentPage();
+      const now = Date.now();
+      page.attempts += 1;
+      if (!page.firstAttemptTime) page.firstAttemptTime = new Date().toISOString();
+      if (page.lastAttemptAt) page.timeBetweenAttempts.push(Math.floor((now - page.lastAttemptAt) / 1000));
+      page.lastAttemptAt = now;
+      page.answerRecord = makeAnswerRecord(page);
+      const correct = countModel(page) === page.target;
+      page.isCorrect = correct;
+      page.pageScore = correct ? 1 : 0;
+      if (correct && !page.timeToCorrect) {
+        page.timeToCorrect = Math.floor((now - page.pageStartedAt) / 1000) + page.pageSeconds;
+        page.correctMarkedAt = now;
+      }
+      el.feedback.textContent = correct ? "This page is complete." : "Try again. Count the tens and ones you coloured.";
+      recordInteraction("check-page", { correct, answer: page.answerRecord, correctAnswer: page.correctAnswer });
+      render();
+      store();
+    }
+
+    function goToPage(index) {
+      saveCurrentPageTime();
+      pageIndex = Math.max(0, Math.min(state.pages.length - 1, index));
+      currentPage().pageStartedAt = Date.now();
+      recordInteraction("page-navigation", { page: pageIndex + 1 });
+      render();
+      store();
+    }
+
+    function saveAdminInput(event) {
+      const page = currentPage();
+      const target = event.target;
+      if (target === el.teacherSupport) page.teacherSupport = target.value;
+      if (target === el.assessmentType) page.assessmentType = target.value;
+      if (target === el.teacherComments) page.teacherComments = target.value;
+      if (target === el.studentReflection) page.reflection = target.value;
+      if (target.matches("[data-quick]")) {
+        page.quickComments = Array.from(document.querySelectorAll("[data-quick]:checked")).map(box => box.dataset.quick);
+      }
+      if (target.matches("[data-strategy]")) {
+        page.strategyData = Array.from(document.querySelectorAll("[data-strategy]:checked")).map(box => box.dataset.strategy);
+      }
+      recordInteraction("changed-value", { id: target.id || target.dataset.quick || target.dataset.strategy, value: target.type === "checkbox" ? target.checked : target.value });
+      store();
+    }
+
+    function logHelp() {
+      const page = currentPage();
+      page.helpCount += 1;
+      page.helpHistory.push({ at: new Date().toISOString(), support: page.teacherSupport });
+      recordInteraction("teacher-help", { helpCount: page.helpCount, support: page.teacherSupport });
+      store();
+    }
+
+    function fillNetlifyFields() {
+      saveCurrentPageTime();
+      const pages = state.pages.map(page => ({
+        ...page,
+        pageSeconds: page.pageSeconds + Math.floor((Date.now() - page.pageStartedAt) / 1000)
+      }));
+      const completePages = pages.filter(page => page.isCorrect).length;
+      const summary = {
+        project: PROJECT_ID,
+        barcode: "P26-CATBLOCKS",
+        studentId: state.studentId,
+        grade: state.grade,
+        totalSeconds: state.totalSeconds,
+        completePages,
+        totalPages: pages.length,
+        finishedAt: state.finishedAt,
+        submittedComplete: completePages === pages.length
+      };
+      el.netlifyStudentId.value = state.studentId;
+      el.netlifyGrade.value = state.grade;
+      el.netlifySummary.value = JSON.stringify(summary);
+      el.netlifyPages.value = JSON.stringify(pages);
+      el.netlifyInteractions.value = JSON.stringify(state.interactions);
+    }
+
+    function submitWork(event) {
+      saveAdminInput({ target: el.teacherComments });
+      const unfinished = state.pages.some(page => !page.isCorrect);
+      if (unfinished) {
+        const code = prompt("Teacher override required to submit unfinished work:");
+        if (code !== TEACHER_CODE) {
+          event.preventDefault();
+          recordInteraction("submit-blocked", { reason: "unfinished-without-code" });
+          store();
+          return;
+        }
+      }
+      state.finishedAt = new Date().toISOString();
+      recordInteraction("submit", { unfinished });
+      fillNetlifyFields();
+      store();
+    }
+
+    function reportHtml(kind) {
+      fillNetlifyFields();
+      return `<!doctype html><title>${PROJECT_ID} ${kind}</title><style>body{font-family:Century Gothic,Arial,sans-serif;padding:18px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #222;padding:6px;text-align:left}pre{white-space:pre-wrap}</style><h1>${PROJECT_ID} ${kind}</h1><p>Student: ${state.studentId} | Grade: ${state.grade}</p><table><thead><tr><th>Page</th><th>Page Time</th><th>Project Time</th><th>Target</th><th>Answer</th><th>Complete</th><th>Attempts</th><th>Comments</th></tr></thead><tbody>${state.pages.map(page => `<tr><td>${page.page}</td><td>${formatTime(page.pageSeconds || 0)}</td><td>${formatTime((state.totalSeconds !== undefined ? state.totalSeconds : state.totalElapsed) || 0)}</td><td>${page.target}</td><td>${page.answerRecord || ""}</td><td>${page.isCorrect ? "Yes" : "No"}</td><td>${page.attempts}</td><td>${page.teacherComments || ""}</td></tr>`).join("")}</tbody></table><h2>Interactions</h2><pre>${JSON.stringify(state.interactions, null, 2)}</pre>`;
+    }
+
+    function openReport(kind) {
+      const win = window.open("", "_blank");
+      if (!win) return;
+      win.document.write(reportHtml(kind));
+      win.document.close();
+    }
+
+    function resetWork() {
+      if (!confirm("Reset all CatBlocks work for this student?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = freshState();
+      pageIndex = 0;
+      el.startScreen.classList.remove("hidden");
+      el.app.classList.remove("ready");
+    }
+
+    function startApp(studentId, grade) {
+      state.studentId = studentId;
+      state.grade = grade;
+      el.startScreen.classList.add("hidden");
+      el.app.classList.add("ready");
+      renderPageOptions();
+      render();
+      clearInterval(totalTimerId);
+      totalTimerId = setInterval(() => {
+        updateTimers();
+        store();
+      }, 1000);
+      store();
+    }
+
+    el.startForm.addEventListener("submit", event => {
+      event.preventDefault();
+      startApp(el.studentCode.value.trim(), el.gradeLevel.value);
+      recordInteraction("student-start", { studentId: state.studentId, grade: state.grade });
+    });
+    el.backBtn.addEventListener("click", () => goToPage(pageIndex - 1));
+    el.nextBtn.addEventListener("click", () => goToPage(pageIndex + 1));
+    el.pageSelect.addEventListener("change", event => goToPage(Number(event.target.value)));
+    el.checkPage.addEventListener("click", checkPage);
+    el.resetBtn.addEventListener("click", resetWork);
+    el.logHelp.addEventListener("click", logHelp);
+    el.teacherSupport.addEventListener("change", saveAdminInput);
+    el.assessmentType.addEventListener("change", saveAdminInput);
+    el.teacherComments.addEventListener("input", saveAdminInput);
+    el.studentReflection.addEventListener("input", saveAdminInput);
+    document.querySelectorAll("[data-quick], [data-strategy]").forEach(box => box.addEventListener("change", saveAdminInput));
+    el.pdpReport.addEventListener("click", () => {
+      const code = prompt("Teacher code required to view PDP Report:");
+      if (code === TEACHER_CODE) openReport("PDP Report");
+    });
+    el.pdfSnaps.addEventListener("click", () => {
+      const code = prompt("Teacher override code required for PDF Snaps:");
+      if (code === TEACHER_CODE) {
+        openReport("PDF Snaps");
+        setTimeout(() => window.print(), 100);
+      }
+    });
+    el.netlifyForm.addEventListener("submit", submitWork);
+
+    if (state.studentId && state.grade) startApp(state.studentId, state.grade);
+  </script>
+
+<script id="pre2-entry-return-helper">
+(function(){
+  var RETURN_URL="index.html?finished=catblockspre2.html";
+  var params=new URLSearchParams(location.search);
+  function byId(id){return document.getElementById(id)}
+  function setField(ids,value){ids.forEach(function(id){var el=byId(id);if(el)el.value=value;});}
+  function ensureHidden(form,name,id){if(!form.querySelector('input[name="'+name+'"]')){var input=document.createElement('input');input.type='hidden';input.name=name;if(id)input.id=id;form.appendChild(input);}}
+  function forceOnePage(){
+    try{if(typeof questions!=='undefined'&&Array.isArray(questions)&&questions.length>1)questions.splice(1);}catch(e){}
+    try{if(typeof problems!=='undefined'&&Array.isArray(problems)&&problems.length>1)problems.splice(1);}catch(e){}
+    try{if(typeof targets!=='undefined'&&Array.isArray(targets)&&targets.length>1)targets.splice(1);}catch(e){}
+    try{if(typeof state!=='undefined'&&state&&Array.isArray(state.pages)&&state.pages.length>1)state.pages.splice(1);}catch(e){}
+    try{if(typeof state!=='undefined'&&state&&state.currentPage>0)state.currentPage=0;}catch(e){}
+    try{if(typeof pageIndex!=='undefined'&&pageIndex>0)pageIndex=0;}catch(e){}
+    try{var ps=byId('pageStatus'); if(ps) ps.textContent='1 / 1'; var pt=byId('pageTotal'); if(pt) pt.textContent='1';}catch(e){}
+  }
+  function fillAnyFields(){
+    try{if(typeof fillNetlifyFields==='function')fillNetlifyFields();else if(typeof fillNetlify==='function')fillNetlify();else if(typeof syncHiddenFields==='function')syncHiddenFields();}catch(e){}
+    var form=byId('netlifySubmissionForm')||document.querySelector('form[data-netlify="true"], form[netlify]');
+    if(!form)return;
+    var sid=params.get('student_id')||byId('studentCode')?.value||'';
+    ensureHidden(form,'student_id','netlifyStudentId'); var s=form.querySelector('input[name="student_id"]'); if(s&&!s.value)s.value=sid;
+    ensureHidden(form,'summary_json','netlifySummary'); ensureHidden(form,'pages_json','netlifyPages'); ensureHidden(form,'interactions_json','netlifyInteractions');
+    ['summary_json','pages_json','interactions_json'].forEach(function(name){var f=form.querySelector('input[name="'+name+'"]'); if(f&&!f.value)f.value='{}';});
+  }
+  function prepareForm(){var form=byId('netlifySubmissionForm')||document.querySelector('form[data-netlify="true"], form[netlify]');if(!form)return;form.setAttribute('method','POST');form.setAttribute('data-netlify','true');form.setAttribute('netlify','');form.setAttribute('action',RETURN_URL);ensureHidden(form,'form-name','');var fn=form.querySelector('input[name="form-name"]');if(fn&&!fn.value)fn.value=form.getAttribute('name')||'pre2-submission';ensureHidden(form,'summary_json','netlifySummary');ensureHidden(form,'pages_json','netlifyPages');ensureHidden(form,'interactions_json','netlifyInteractions');form.addEventListener('submit',function(event){if(!window.confirm('Are you sure you want to submit your work?')){event.preventDefault();event.stopImmediatePropagation();return;}forceOnePage();fillAnyFields();try{if(typeof state!=='undefined'&&state){state.finishedAt=state.finishedAt||new Date().toISOString();}}catch(e){}event.stopImmediatePropagation();setTimeout(function(){try{location.href=RETURN_URL;}catch(e){}},400);},true);}
+  function openActivityScreen(){var ss=byId('startScreen');if(ss){ss.style.display='none';ss.hidden=true;ss.setAttribute('aria-hidden','true');}document.querySelectorAll('.app-shell,.app,.workspace,.project-shell,#app,#appShell,#mainApp,#projectApp').forEach(function(x){x.classList.remove('hidden');x.hidden=false;x.style.display='';x.removeAttribute('aria-hidden');});}
+  function autoStart(){var sid=params.get('student_id');if(!sid)return;setField(['studentCode','studentIdInput','studentId','student_id'],sid);setField(['gradeLevel','gradeSelect'],'1');try{if(typeof state!=='undefined'&&state){state.studentId=sid;state.studentCode=sid;state.grade=state.grade||'1';state.started=true;state.startedAt=state.startedAt||Date.now();}}catch(e){}try{if(typeof startApp==='function')startApp(sid,'1');}catch(e){}openActivityScreen();forceOnePage();try{if(typeof renderCodes==='function')renderCodes();if(typeof renderPage==='function')renderPage();else if(typeof renderActivity==='function')renderActivity();else if(typeof render==='function')render();if(typeof updateUI==='function')updateUI();if(typeof store==='function')store();}catch(e){console.warn('pre2 auto start',e);}}
+  function init(){prepareForm();forceOnePage();autoStart();setTimeout(function(){forceOnePage();autoStart();},80);setTimeout(function(){forceOnePage();autoStart();},250);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script id="pre2-answer-randomizer">
+(function(){
+  function isActivitySelect(sel){
+    var id=(sel.id||'').toLowerCase();
+    var name=(sel.name||'').toLowerCase();
+    var cls=(sel.className||'').toString().toLowerCase();
+    var label=((sel.closest('label')||{}).textContent||'').toLowerCase();
+    var skip=['grade','support','assessment','page','teacher','student','comment','help','strategy','reflection','formative','summative'];
+    if(skip.some(function(s){return id.includes(s)||name.includes(s)||cls.includes(s)||label.includes(s);})){return false;}
+    if(sel.closest('aside,.admin,.panel,.sidebar,.start-screen,.student-start')) return false;
+    return sel.options && sel.options.length > 2;
+  }
+  function signature(sel){
+    return Array.from(sel.options).map(function(o){return o.value+'|'+o.textContent;}).join('~');
+  }
+  function shuffleSelect(sel){
+    if(!isActivitySelect(sel)) return;
+    var sig = signature(sel);
+    if(sel.dataset.pre2ShuffledSig === sig) return;
+    var selected = sel.value;
+    var options = Array.from(sel.options);
+    var placeholders = options.filter(function(o){return !o.value || /choose|select|answer|\?/.test(o.textContent.toLowerCase());});
+    var answers = options.filter(function(o){return !placeholders.includes(o);});
+    for(var i=answers.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var t=answers[i]; answers[i]=answers[j]; answers[j]=t;
+    }
+    sel.innerHTML='';
+    placeholders.concat(answers).forEach(function(o){sel.appendChild(o);});
+    if(selected && Array.from(sel.options).some(function(o){return o.value===selected;})) sel.value=selected;
+    sel.dataset.pre2ShuffledSig = signature(sel);
+  }
+  function shuffleAll(){
+    document.querySelectorAll('main select,.work select,.answer select,.answer-box select,#answerSelect,#tensSelect,#onesSelect').forEach(shuffleSelect);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', shuffleAll); else shuffleAll();
+  [50,250,750].forEach(function(ms){setTimeout(shuffleAll,ms);});
+  window.pre2ShuffleAnswersOnce = shuffleAll;
+})();
+</script>
+</body>
+</html>
+
+
+
+
